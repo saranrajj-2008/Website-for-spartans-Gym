@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spartans Gym | Admin Login</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #101010;
+      color: white;
+      padding: 20px;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 400px;
+      background: #1c1c1c;
+      padding: 35px;
+      border-radius: 14px;
+      border: 1px solid #383838;
+    }
+
+    h1 {
+      color: #ef3030;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #aaa;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      margin: 16px 0 8px;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #444;
+      border-radius: 7px;
+      background: #292929;
+      color: white;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #ef3030;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 24px;
+      border: none;
+      border-radius: 7px;
+      background: #ef3030;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-right: 65px;
+    }
+
+    .password-wrapper button {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: auto;
+      margin: 0;
+      padding: 5px;
+      background: transparent;
+      color: #ef3030;
+      font-size: 13px;
+    }
+
+        
+.dashboard {
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.dashboard[hidden] {
+  display: none;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid #383838;
+  padding-bottom: 22px;
+  margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+.dashboard-header p,
+.dashboard-welcome {
+  color: #aaa;
+}
+
+.dashboard-header button {
+  width: auto;
+  margin: 0;
+  padding: 10px 20px;
+}
+
+.dashboard h2 {
+  margin-bottom: 10px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.dashboard-card {
+  background: #1c1c1c;
+  border: 1px solid #383838;
+  border-radius: 12px;
+  padding: 25px;
+  min-height: 130px;
+}
+
+.dashboard-card h3 {
+  color: #ef3030;
+  margin-bottom: 12px;
+}
+
+.dashboard-card p {
+  color: #aaa;
+}
+
+@media (max-width: 600px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #message {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 14px;
+      color: #ff7777;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-box">
+    <h1>SPARTANS GYM</h1>
+    <p class="subtitle">Admin Management Portal</p>
+
+    <form id="loginForm">
+      <label for="email">Admin Email</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="Enter admin email"
+        autocomplete="username"
+        required
+      >
+
+      <label for="password">Password</label>
+      <div class="password-wrapper">
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter password"
+          autocomplete="current-password"
+          required
+        >
+        <button type="button" id="togglePassword" aria-pressed="false">
+          Show
+        </button>
+      </div>
+
+      <button type="submit" id="loginButton">
+        Sign In
+      </button>
+    </form>
+
+    <p id="message" role="status"></p>
+  </div>
+
+
+  
+<div class="dashboard" id="dashboard" hidden>
+
+  <header class="dashboard-header">
+    <div>
+      <h1>SPARTANS GYM</h1>
+      <p>Admin Management Dashboard</p>
+    </div>
+
+    <button type="button" id="logoutButton">
+      Logout
+    </button>
+  </header>
+
+  <main>
+    <h2>Overview</h2>
+    <p class="dashboard-welcome">Welcome to your gym management portal.</p>
+
+    <div class="dashboard-grid">
+
+      <div class="dashboard-card">
+        <h3>Total Members</h3>
+        <p>Member Management</p>
+      </div>
+
+      <div class="dashboard-card">
+        <h3>Payments</h3>
+        <p>Payment Management</p>
+      </div>
+
+      <div class="dashboard-card">
+        <h3>Membership Status</h3>
+        <p>Expiry Tracking</p>
+      </div>
+
+      <div class="dashboard-card">
+        <h3>WhatsApp</h3>
+        <p>Reminder Management</p>
+      </div>
+
+    </div>
+  </main>
+
+</div>
+
+
+  <script type="module">
+    import { createClient }
+      from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+    const SUPABASE_URL = "https://luqrbksjvesyxaofgbzn.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_otieBo0j_abVCDfWxsE0gA_eX_iSIW-";
+
+    const supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const loginForm = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+    const loginButton = document.getElementById("loginButton");
+    const passwordInput = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+
+    togglePassword.addEventListener("click", () => {
+      const isPasswordHidden = passwordInput.type === "password";
+      passwordInput.type = isPasswordHidden ? "text" : "password";
+      togglePassword.textContent = isPasswordHidden ? "Hide" : "Show";
+      togglePassword.setAttribute("aria-pressed", String(isPasswordHidden));
+    });
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      message.textContent = "";
+      loginButton.disabled = true;
+      loginButton.textContent = "Signing in...";
+
+      const email = document.getElementById("email").value.trim();
+      const password = passwordInput.value;
+
+      try {
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email,
+          password
+        });
+
+        if (error) throw error;
+
+        message.style.color = "#75df91";
+        
+        document.querySelector(".login-box").hidden = true;
+        document.getElementById("dashboard").hidden = false;
+
+      } catch (error) {
+        message.style.color = "#ff7777";
+        message.textContent = error.message;
+      } finally {
+        loginButton.disabled = false;
+        loginButton.textContent = "Sign In";
+      }
+    });
+
+       document.getElementById("logoutButton").addEventListener("click", async () => {
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  document.getElementById("dashboard").hidden = true;
+  document.querySelector(".login-box").hidden = false;
+
+  loginForm.reset();
+  message.textContent = "";
+});
+
+
+  </script>
+
+</body>
+</html>
